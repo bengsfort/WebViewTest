@@ -19,14 +19,9 @@ class MainActivity : AppCompatActivity() {
             view: WebView?,
             request: WebResourceRequest?
         ): WebResourceResponse? {
-            Log.d("WEB CLIENT", "Should intercept request? " + request?.url?.path.toString())
 
             if (request?.url?.host?.contains("bengsfort.dev") != true) {
                 return null
-            }
-
-            if (request.url?.path.toString() == "/") {
-                return WebResourceResponse("text/html", "utf-8", assetManager.open("index.html"))
             }
 
             when (request.url?.path.toString()) {

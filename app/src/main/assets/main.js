@@ -11,7 +11,7 @@ if (!btn) {
 }
 
 if (!window.Worker) {
-    throw new Error("Workers not available");
+    throw new Error('Workers not available');
 }
 
 const worker = new Worker('worker.js');
